@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food app login</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="food_website2.css">
+</head>
+
+<body>
+    <div class="login-container" id="loginBox">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="logo"
+            style="width:60px; display:block; margin:0 auto 15px;">
+        <h2>WELCOME TO HANG-OUT FOOD ZONE🍟</h2>
+        <input type="text" id="username" placeholder="username" required>
+        <input type="password" id="password" placeholder="password" required>
+        <button id="loginBTN">Login</button> <!-- JS hook -->
+        <label style="display:block; margin:10px 0;">
+            <input type="checkbox" id="rememberMe"> Remember Me
+        </label>
+        <p style="text-align:center; margin-top:10px;">
+            Don't have an account? <a href="#" id="signupLink">Sign Up</a>
+        </p>
+
+        <p style="text-align:center; margin-top:10px;">
+            <a href="#" id="forgotPasswordLink" style="color:#007bff; text-decoration:none;">Forgot Password?</a>
+        </p>
+        <div id="loginFooter">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://google.com" target="_blank"><i class="fab fa-google"></i></a>
+        </div>
+    </div>
+    <div class="main-content" id="mainContent" style="display: none;">
+        <div id="navbar">
+            <div class="logo">HENG-OUT FOOD ZONE</div>
+            <div class="nav-links">
+                <!-- Navbar links updated for scroll -->
+                <a href="#mainContent">Home</a>
+                <a href="#menuList">Menu</a>
+                <a href="#orderHistorySection">Contact</a>
+            </div>
+            <input type="text" id="searchBar" placeholder="Search food...">
+            <div class="cart">
+                <i class="fas fa-shopping-cart"></i> ₹<span id="totalprice">0</span>
+            </div>
+        </div>
+        <h2 style="text-align: center;">🍽️ OUR MENU</h2>
+        <div class="menu" id="menuList">
+            <div class="food-item">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=200&h=120&q=80"
+                    width="200" height="120" alt="burger">
+                <p id="burger" data-price="99">BURGER</p>
+                <p class="item-price">₹99</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg" width="200"
+                    height="120" alt="pizza">
+                <p id="pizza" data-price="149">PIZZA</p>
+                <p class="item-price">₹149</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://media.istockphoto.com/id/857927726/photo/pasta-with-meat-tomato-sauce-and-vegetables.jpg?s=612x612&w=0&k=20&c=1bcoXcBKM7Hb1ASweDx-vcwXEgy-WrCGM71dVP2Cp0w="
+                    width="200" height="120" alt="pasta">
+                <p id="pasta" data-price="129">PASTA</p>
+                <p class="item-price">₹129</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://cdn.pixabay.com/photo/2014/10/23/18/05/burger-500054_1280.jpg" width="200"
+                    height="120" alt="sandwich">
+                <p id="sandwich" data-price="79">SANDWICH</p>
+                <p class="item-price">₹79</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://www.wearesovegan.com/wp-content/uploads/2021/11/vegan15minuteeasynoodlesrecipeh1.jpg"
+                    width="200" height="120" alt="Noodles">
+                <p id="noodles" data-price="119">NOODLES</p>
+                <p class="item-price">₹119</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://media.istockphoto.com/id/1468133708/photo/taco-mexican-food.jpg?s=1024x1024&w=is&k=20&c=-1cx2IWRtO-nw-ohC1LRwEd940bCQRdBURFN9tAYyJc="
+                    width="200" height="120" alt="tacos">
+                <p id="tacos" data-price="139">TACOS</p>
+                <p class="item-price">₹139</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://media.istockphoto.com/id/983669444/photo/img_1397-coconut-ice-cream-with-chocolate-sauce.jpg?s=1024x1024&w=is&k=20&c=XhicjzbdnNjJCw922Qa_ibuWOBjL8Cf9KV5KjWZs_ls="
+                    width="200" height="120" alt="ice cream">
+                <p id="icecream" data-price="59">ICE CREAM</p>
+                <p class="item-price">₹59</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://images.unsplash.com/photo-1692263579383-e6bda9ff8f26?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+"
+                    width="200" height="120" alt="salad">
+                <p id="salad" data-price="89">SALAD</p>
+                <p class="item-price">₹89</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://images.unsplash.com/photo-1692263579383-e6bda9ff8f26?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    width="200" height="120" alt="soup">
+                <p id="soup" data-price="99">SOUP</p>
+                <p class="item-price">₹99</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+            <div class="food-item">
+                <img src="https://media.istockphoto.com/id/495201462/photo/indian-pulav-or-vegetables-rice-or-veg-biryani-orange-background.jpg?s=1024x1024&w=is&k=20&c=M81lTgGaEGh2eRyd0H9udr-m5ei5HRSFCMxTWo_ikfk="
+                    width="200" height="120" alt="biryani">
+                <p id="biryani" data-price="159">BIRYANI</p>
+                <p class="item-price">₹159</p>
+                <button class="orderBTN">ORDER</button>
+            </div>
+
+        </div>
+        <div class="order-section">
+            <h3>🛒 VIEW ORDER</h3>
+            <button id="viewOrderBtn" style="display: none; margin-bottom: 10px;">View Order</button>
+            <div id="orderList" style="display: none;"></div>
+            <p><strong>Total:</strong>₹<span id="totalprice-order">0</span></p>
+            <input type="text" id="address" placeholder="Enter your delivery address"
+                style="width: 100%; padding: 5px;">
+            <button id="submitorder">submit order</button>
+            <p id="orderSuccessMsg" style="color: green; font-weight:bold ; display: none;">✅ Order placed successfully!
+            </p>
+        </div>
+
+        <div id="orderHistorySection" style="display: none; margin-top: 20px;">
+            <h3>📜 ORDER HISTORY</h3>
+            <div id="orderHistory"></div>
+        </div>
+        <button id="toggleHistoryBtn" style="display: none; margin-top: 10px;">View Order History</button>
+
+        <footer class="footer">
+            <div class="container" style="text-align:center; padding:10px;">
+                <p style="margin:0; color:#555;">© 2025 HENG-OUT FOOD ZONE | Designed by Janak Parmar</p>
+            </div>
+        </footer>
+
+    </div>
+    <script src="food_website2.js"></script>
+</body>
+
+</html>
